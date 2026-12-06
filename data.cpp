@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <numeric>
+#include <set>
 #include <vector>
 #include <random>
 #include <algorithm>
@@ -25,6 +27,17 @@ std::string trim(const std::string &str)
     const std::size_t stringRange = strEnd - strBegin + 1;
 
     return str.substr(strBegin, stringRange);
+}
+
+std::vector<char> createVocabulary(const std::vector<std::string> &vec)
+{
+    std::set<char> result;
+    for (const std::string &name : vec)
+    {
+        result.insert(name.begin(), name.end());
+    }
+
+    return {result.begin(), result.end()};
 }
 
 int main()
@@ -58,6 +71,12 @@ int main()
     for (std::string element : v | std::views::take(10))
     {
         std::cout << element << std::endl;
+    }
+
+    std::vector<char> vocab = createVocabulary(v);
+    for (char c : vocab)
+    {
+        std::cout << c << std::endl;
     }
 
     return 0;
